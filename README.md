@@ -9,9 +9,9 @@ Powered by **[eMial](https://emial.dev)** (Official MCP Registry `dev.emial/emia
 ## Why eMial?
 
 - **Zero-signup free tier:** Solve a lightweight proof-of-work challenge (~1–2s) and get a random `@emial.dev` receive-only inbox immediately.
-- **Automatic OTP extraction:** Every received message parses verification codes into `otp_code` automatically.
+- **Automatic OTP extraction:** `otp_code` is added automatically when a verification code is detected.
 - **Works everywhere:** Native remote MCP server (`https://emial.dev/mcp`) for Claude Code, Cursor, Claude Desktop, and Windsurf, plus a zero-dependency REST API (`https://emial.dev/v1`).
-- **Paid tiers when you scale:** Custom `@emial.dev` handles, up to 500 concurrent inboxes, webhooks, 30–90 day retention, and real outbound SMTP sending.
+- **Paid tiers when you scale:** Custom `@emial.dev` handles, up to 500 concurrent inboxes, webhooks, 30–90 day retention, and SMTP sending.
 
 ---
 
@@ -36,6 +36,12 @@ Add to your MCP config:
 
 Then prompt your agent:
 > Use `emial` to create an inbox and show me the address. After I request a verification email, check `list_messages` and return the `otp_code`.
+
+### Cline
+Follow [llms-install.md](llms-install.md), or ask Cline to set up eMial using that file. Add the remote Streamable HTTP endpoint `https://emial.dev/mcp` to `cline_mcp_settings.json` with `"type": "streamableHttp"`. No API key is needed for the free tier.
+
+### Cursor plugin
+The eMial Cursor plugin connects to the hosted endpoint `https://emial.dev/mcp`. It installs nothing locally and needs no API key or environment variables for the free tier. You can also use the manual Cursor configuration above.
 
 ---
 
@@ -67,8 +73,8 @@ Each script solves a proof-of-work challenge, creates a free receive-only inbox,
 
 | Plan | Price | Highlights |
 |---|---|---|
-| **Free** | $0/mo | Random receive-only `@emial.dev` address, 24h retention, auto OTP extraction, no signup |
-| **Pro** | [$9/mo](https://buy.stripe.com/6oU5kC2JO1sA2cE8bH3gk01) | Custom `@emial.dev` handles, up to 50 concurrent inboxes, 30-day retention, webhooks, outbound sending |
+| **Free** | $0/mo | Random receive-only `@emial.dev` address, 24h message retention, inbox removed after 7 days of inactivity, auto OTP extraction, no signup |
+| **Pro** | [$9/mo](https://buy.stripe.com/6oU5kC2JO1sA2cE8bH3gk01) | Custom `@emial.dev` handles, up to 50 concurrent inboxes, 30-day retention, webhooks, SMTP sending |
 | **Scale** | [$29/mo](https://buy.stripe.com/14AcN4848dbi18A9fL3gk00) | Custom `@emial.dev` handles, up to 500 concurrent inboxes, 90-day retention, webhooks, highest limits |
 
 ---

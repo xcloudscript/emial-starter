@@ -1,0 +1,14 @@
+{
+  "name": "emial",
+  "displayName": "eMial",
+  "version": "1.0.0",
+  "description": "Email inboxes that AI agents create themselves. Receive verification mail and read OTP codes over remote MCP.",
+  "author": {
+    "name": "eMial",
+    "email": "support@emial.dev"
+  },
+  "homepage": "https://emial.dev/?utm_source=cursor&utm_medium=directory&utm_campaign=mcp-dirs-2026w52",
+  "license": "MIT",
+  "keywords": ["email", "inbox", "otp", "verification", "ai-agents", "mcp", "remote"],
+  "logo": "assets/emial-logo-400.png"
+}
